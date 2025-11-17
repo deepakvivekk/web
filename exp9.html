@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Survey</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .container {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-top: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: dodgerblue;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #0b5ed7;
+    }
+
+    #msg {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+      color: green;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Online Survey</h2>
+    <form id="form"></form>
+    <h3 id="msg"></h3>
+  </div>
+
+  <script>
+    const q = [
+      "Favorite color?", "Exercise often?", "Dream job?",
+      "Country to visit?", "Coffee or tea?", "Favorite movie?",
+      "Hours of sleep?", "Hobby?", "Morning or night person?", "Work remotely?"
+    ];
+    const r = q.sort(() => 0.5 - Math.random()).slice(0, 5);
+    const f = document.getElementById("form");
+
+    r.forEach((x, i) => f.innerHTML += `${x}<br><input required><br><br>`);
+    f.innerHTML += `<button>Submit</button>`;
+
+    f.onsubmit = e => {
+      e.preventDefault();
+      f.style.display = "none";
+      document.getElementById("msg").innerText = "Thanks for completing the survey!";
+    };
+  </script>
+
+</body>
+</html>

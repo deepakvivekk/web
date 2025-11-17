@@ -1,0 +1,96 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>QuickBite - Food Delivery</title> 
+  <style> 
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      background: #f8f8f8; 
+    } 
+    header { 
+      background: #ff4d4d; 
+      color: white; 
+      text-align: center; 
+      padding: 1rem; 
+    } 
+    .restaurant-list, .menu { 
+      max-width: 800px; 
+      margin: 2rem auto; 
+      padding: 1rem; 
+      background: white; 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+    } 
+    h2 { 
+      border-bottom: 1px solid #ccc; 
+      padding-bottom: 5px; 
+    } 
+    .restaurant, .item { 
+      margin: 10px 0; 
+      padding: 10px; 
+      border: 1px solid #eee; 
+      background: #f9f9f9; 
+    } 
+    button { 
+      background: #ff4d4d; 
+      color: white; 
+      border: none; 
+      padding: 5px 10px; 
+      cursor: pointer; 
+    } 
+    .cart { 
+      margin-top: 20px; 
+      background: #fff3f3; 
+      padding: 10px; 
+    } 
+  </style> 
+</head> 
+<body> 
+  <header> 
+    <h1>QuickBite</h1> 
+    <p>Order food from your favorite restaurants</p> 
+  </header> 
+ 
+  <div class="restaurant-list"> 
+    <h2>Restaurants</h2> 
+    <div class="restaurant" onclick="showMenu('Pizza Palace')">🍕 Pizza Palace</div> 
+    <div class="restaurant" onclick="showMenu('Spice Corner')">🍛 Spice Corner</div> 
+  </div> 
+ 
+  <div class="menu" id="menu"> 
+    <h2 id="restaurant-name">Menu</h2> 
+    <div id="menu-items"></div> 
+    <div class="cart"> 
+      <h3>Cart</h3> 
+      <ul id="cart"></ul> 
+    </div> 
+  </div> 
+ 
+  <script> 
+    const menus = { 
+      "Pizza Palace": ["Margherita Pizza", "Pepperoni Pizza", "Veggie Delight"], 
+      "Spice Corner": ["Chicken Biryani", "Paneer Butter Masala", "Garlic Naan"] 
+    }; 
+ 
+    const showMenu = (restaurant) => { 
+      document.getElementById('restaurant-name').textContent = restaurant; 
+      const menuItemsDiv = document.getElementById('menu-items'); 
+      menuItemsDiv.innerHTML = ''; 
+      menus[restaurant].forEach(item => { 
+        const div = document.createElement('div'); 
+        div.className = 'item'; 
+        div.innerHTML = `${item} <button onclick="addToCart('${item}')">Add to Cart</button>`; 
+        menuItemsDiv.appendChild(div); 
+      }); 
+    }; 
+    const addToCart = (item) => { 
+      const cartList = document.getElementById('cart'); 
+      const li = document.createElement('li'); 
+      li.textContent = item; 
+      cartList.appendChild(li); 
+    }; 
+  </script> 
+</body>                 
+</html>

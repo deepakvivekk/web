@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Task Manager</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  th, td { border-bottom: 1px solid #ccc; padding: 10px; }
+  th { background: #007bff; color: #fff; }
+  .completed { text-decoration: line-through; color: gray; }
+</style>
+</head>
+<body>
+
+<h2>Task Manager</h2>
+
+<input id="task" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<table>
+  <thead><tr><th>Task</th><th>Status</th></tr></thead>
+  <tbody id="list"></tbody>
+</table>
+<script>
+let tasks = [];
+function render() {
+  list.innerHTML = ""; // IMPORTANT: clear previous rows
+
+  tasks.forEach((t,i) => {
+    list.innerHTML += `
+      <tr class="${t.status=='Completed'?'completed':''}">
+        <td>${t.name}</td>
+        <td>
+          <select onchange="changeStatus(${i}, this.value)">
+            <option ${t.status=="Pending"?"selected":""}>Pending</option>
+            <option ${t.status=="In Progress"?"selected":""}>In Progress</option>
+            <option ${t.status=="Completed"?"selected":""}>Completed</option>
+          </select>
+      </tr>`;
+  });
+}
+
+function changeStatus(i, val) {
+  tasks[i].status = val;
+  render();
+}
+
+function addTask() {
+  if (task.value.trim() == "") return alert("Enter task");
+  tasks.push({ name: task.value, status: "Pending" });
+  task.value = "";
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

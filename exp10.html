@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Flight Booking</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial;
+        background: url('https://i.imgur.com/3ZQ3Z3U.jpg') no-repeat center/cover;
+    }
+
+    .box {
+        width: 420px;
+        margin: 60px auto;
+        padding: 25px;
+        background: rgba(255,255,255,0.75);
+        border-radius: 15px;
+    }
+
+    label {
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 8px;
+        margin: 6px 0 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: red;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <label>Flying From</label>
+    <input type="text" value="Pune">
+
+    <label>Flying To</label>
+    <input type="text" value="Bangalore">
+
+    <label>Departing</label>
+    <input type="date" value="2022-04-27">
+
+    <label>Returning</label>
+    <input type="date" value="2022-04-30">
+
+    <label>Adults (18+)</label>
+    <input type="number" value="1">
+
+    <label>Children (0-17)</label>
+    <input type="number" value="1">
+
+    <label>Travel Class</label>
+    <select>
+        <option>Any</option>
+        <option>Economy</option>
+        <option>Business</option>
+        <option>First Class</option>
+    </select>
+
+    <button>Show Flights</button>
+</div>
+
+</body>
+</html>

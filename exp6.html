@@ -1,0 +1,89 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>UsedGoods - Buy & Sell</title> 
+  <style> 
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      background: #f4f4f4; 
+    } 
+    header { 
+      background: #4CAF50; 
+      color: white; 
+      padding: 1rem; 
+      text-align: center; 
+    } 
+    .container { 
+      max-width: 800px; 
+      margin: 2rem auto; 
+      background: white; 
+      padding: 1rem; 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+    } 
+    form { 
+      margin-bottom: 2rem; 
+    } 
+    input, textarea { 
+      width: 100%; 
+      margin: 10px 0; 
+      padding: 10px; 
+    } 
+    button { 
+      background: #4CAF50; 
+      color: white; 
+      padding: 10px 15px; 
+      border: none; 
+      cursor: pointer; 
+    } 
+    .listing { 
+      border: 1px solid #ddd; 
+      margin-bottom: 1rem; 
+      padding: 1rem; 
+      background: #fafafa; 
+    } 
+  </style> 
+</head> 
+<body> 
+  <header> 
+    <h1>UsedGoods</h1> 
+    <p>Buy and Sell Used Products</p> 
+  </header> 
+ 
+  <div class="container"> 
+    <h2>Post a Product</h2> 
+    <form id="postForm"> 
+      <input type="text" id="title" placeholder="Product Title" required> 
+      <textarea id="description" placeholder="Product Description" required></textarea> 
+      <input type="text" id="price" placeholder="Price" required> 
+      <button type="submit">Post Ad</button> 
+    </form> 
+ 
+    <h2>Available Products</h2> 
+    <div id="listings"></div> 
+  </div> 
+ 
+  <script> 
+    const form = document.getElementById('postForm'); 
+    const listings = document.getElementById('listings'); 
+ 
+    form.addEventListener('submit', function(e) { 
+      e.preventDefault(); 
+ 
+      const title = document.getElementById('title').value; 
+      const description = document.getElementById('description').value; 
+      const price = document.getElementById('price').value; 
+ 
+      const div = document.createElement('div'); 
+      div.className = 'listing'; 
+      div.innerHTML = `<h3>${title}</h3><p>${description}</p><strong>Price: ₹${price}</strong>`; 
+ 
+      listings.prepend(div); 
+ 
+      form.reset(); 
+    }); 
+  </script> 
+</body> 
+</html>

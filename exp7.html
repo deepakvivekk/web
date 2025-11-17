@@ -1,0 +1,126 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Leave Manager</title> 
+  <style> 
+    body { 
+      font-family: sans-serif; 
+      background-color: #f2f2f2; 
+      margin: 0; 
+      padding: 0; 
+    } 
+    header { 
+      background: #0073e6; 
+      color: white; 
+      text-align: center; 
+      padding: 1rem; 
+    } 
+    .container { 
+      max-width: 700px; 
+      margin: 2rem auto; 
+      background: white; 
+      padding: 2rem; 
+      box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+    } 
+    h2 { 
+      color: #0073e6; 
+    } 
+    input, select { 
+      width: 100%; 
+      padding: 10px; 
+      margin: 10px 0; 
+    } 
+    button { 
+      background: #0073e6; 
+      color: white; 
+      padding: 10px 20px; 
+      border: none; 
+      cursor: pointer; 
+    } 
+    .leave-list { 
+      margin-top: 20px; 
+    } 
+    .leave-entry { 
+      background: #f9f9f9; 
+      padding: 10px; 
+      margin-bottom: 10px; 
+      border-left: 4px solid #0073e6; 
+    } 
+  </style> 
+</head> 
+<body> 
+  <header> 
+    <h1>Leave Management System</h1> 
+  </header> 
+ 
+  <div class="container"> 
+    <h2>Apply for Leave</h2> 
+    <form id="leaveForm"> 
+      <input type="text" id="employeeName" placeholder="Employee Name" required> 
+      <select id="leaveType" required> 
+        <option value="">-- Select Leave Type --</option> 
+        <option value="Casual Leave">Casual Leave</option> 
+        <option value="Medical Leave">Medical Leave</option> 
+      </select> 
+      <input type="number" id="leaveDays" placeholder="Number of Days" min="1" required> 
+      <button type="submit">Apply</button> 
+    </form> 
+ 
+    <div class="leave-list"> 
+      <h2>Leave History</h2> 
+      <div id="history"></div> 
+    </div> 
+ 
+    <div class="leave-balance"> 
+      <h2>Available Leave Balance</h2> 
+      <p>Casual Leave: <span id="casualBalance">12</span> days</p> 
+      <p>Medical Leave: <span id="medicalBalance">8</span> days</p> 
+    </div> 
+  </div> 
+ 
+  <script> 
+    let casualLeave = 12; 
+    let medicalLeave = 8; 
+ 
+    const form = document.getElementById('leaveForm'); 
+    const history = document.getElementById('history'); 
+    const casualBalance = document.getElementById('casualBalance'); 
+    const medicalBalance = document.getElementById('medicalBalance'); 
+ 
+    form.addEventListener('submit', function(e) { 
+      e.preventDefault(); 
+ 
+      const name = document.getElementById('employeeName').value; 
+      const type = document.getElementById('leaveType').value; 
+      const days = parseInt(document.getElementById('leaveDays').value); 
+ 
+      if (type === 'Casual Leave' && days > casualLeave) { 
+        alert('Insufficient Casual Leave balance'); 
+        return; 
+      } 
+      if (type === 'Medical Leave' && days > medicalLeave) { 
+        alert('Insufficient Medical Leave balance'); 
+        return; 
+      } 
+ 
+      const entry = document.createElement('div'); 
+      entry.className = 'leave-entry'; 
+      entry.innerHTML = `<strong>${name}</strong> applied for <strong>${days} day(s)</strong> of 
+<em>${type}</em>`; 
+      history.prepend(entry); 
+ 
+      if (type === 'Casual Leave') { 
+        casualLeave -= days; 
+        casualBalance.textContent = casualLeave; 
+      } else if (type === 'Medical Leave') { 
+        medicalLeave -= days; 
+        medicalBalance.textContent = medicalLeave; 
+      } 
+ 
+      form.reset(); 
+    }); 
+  </script> 
+</body> 
+</html> 
